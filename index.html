@@ -188,6 +188,24 @@
     section:not(.print-target) { display: none !important; }
   }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d0b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trick Tracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  #installBtn { margin-left:auto; font-size:13px; padding:8px 12px; white-space:nowrap; }
+  #installBtn[hidden] { display:none; }
+  @media (max-width: 520px) {
+    header.top { flex-wrap: wrap; }
+    #installBtn { order: 3; width: 100%; margin-left: 0; padding: 10px 12px; font-size: 14px; }
+  }
+  .install-steps { text-align:left; margin:12px 0 4px; padding-left:20px; line-height:1.6; }
+  .install-steps li { margin-bottom:6px; }
+  .share-ico { display:inline-block; vertical-align:-3px; width:16px; height:18px; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -197,6 +215,7 @@
       <h1>Trick Tracker</h1>
       <p>by <span id="brandName">My Magic Course</span></p>
     </div>
+    <button type="button" class="btn gold" id="installBtn" hidden>Add to home screen</button>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -442,6 +461,32 @@
   </div>
 </div>
 <div class="bang-pop" id="bangPop" hidden><div class="bang-box"><div class="ico" id="bangIco"></div><div class="big">BANGER!</div><div class="sub">Added to Bangers</div></div></div>
+<div class="modal-bg" id="installModal">
+  <div class="modal">
+    <h2>Add Trick Tracker to your home screen</h2>
+    <div id="installIos">
+      <p class="muted">It then opens like an app, full screen, and works offline.</p>
+      <ol class="install-steps">
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button <svg class="share-ico" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v11M4.5 4.5L8 1l3.5 3.5"/><path d="M5 7H2v10h12V7h-3"/></svg> at the bottom of the screen (top right on iPad).</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>.</li>
+      </ol>
+      <p class="muted" style="font-size:13px">On iPhone the home screen app keeps its own copy of your tricks. If you have already added tricks here, go to <b>Backup</b> and tap <b>Download backup</b> first, then open the home screen app and use <b>Restore from backup</b>.</p>
+    </div>
+    <div id="installOther" hidden>
+      <p class="muted">It then opens like an app, full screen, and works offline.</p>
+      <ol class="install-steps">
+        <li>Open your browser menu (the three dots, usually top right).</li>
+        <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+        <li>Confirm by tapping <b>Add</b> or <b>Install</b>.</li>
+      </ol>
+    </div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn gold" data-close>Got it</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1079,6 +1124,34 @@ function render() {
   if (currentTab === "progress") renderProgress();
 }
 applyBrand(); if (firstVisit) seedStarter(); render();
+
+/* ---------- add to home screen ---------- */
+(function () {
+  const btn = $("#installBtn");
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isMobile = isIos || /Android|Mobi/i.test(ua);
+  let deferred = null;
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  if (standalone) return;
+  if (isMobile) btn.hidden = false;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  window.addEventListener("appinstalled", () => { btn.hidden = true; deferred = null; toast("Added to your home screen"); });
+  btn.addEventListener("click", async () => {
+    if (deferred) {
+      deferred.prompt();
+      try { const r = await deferred.userChoice; if (r.outcome === "accepted") btn.hidden = true; } catch (e) {}
+      deferred = null;
+      return;
+    }
+    $("#installIos").hidden = !isIos;
+    $("#installOther").hidden = isIos;
+    openModal("#installModal");
+  });
+})();
 </script>
 </body>
 </html>
