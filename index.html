@@ -85,6 +85,29 @@
   .card h3 { margin: 0 0 4px; font-size: 17px; }
   .trick-head { display: flex; gap: 10px; align-items: flex-start; }
   .trick-head .grow { min-width: 0; }
+  .banger { width: 40px; height: 34px; padding: 0; display: grid; place-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
+  .banger:hover { border-color: var(--gold); color: var(--gold); }
+  .banger.on { background: var(--gold-grad); border-color: transparent; color: #3a1d08; box-shadow: 0 0 14px rgba(242,189,77,.5); }
+  .banger svg { width: 24px; height: 24px; }
+  .chip .sausage { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+  .card.is-banger { border-color: rgba(242,189,77,.55); }
+  .bang-pop { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; }
+  .bang-pop[hidden] { display: none; }
+  .bang-box { text-align: center; background: rgba(22,19,30,.94); border: 1px solid rgba(242,189,77,.6); border-radius: 20px; padding: 26px 40px 22px; box-shadow: 0 0 60px rgba(242,189,77,.35), 0 20px 60px rgba(0,0,0,.6); animation: bangIn .35s cubic-bezier(.2,1.6,.4,1) both; }
+  .bang-pop.out .bang-box { animation: bangOut .3s ease-in both; }
+  .bang-box .ico { width: 76px; height: 76px; margin: 0 auto 6px; color: var(--gold); filter: drop-shadow(0 0 16px rgba(242,189,77,.7)); animation: wiggle .6s ease-in-out .2s 2; }
+  .bang-box .ico svg { width: 100%; height: 100%; }
+  .bang-box .big { font-size: 44px; font-weight: 900; letter-spacing: 1px; line-height: 1; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bang-box .sub { margin-top: 6px; color: var(--text); font-weight: 600; }
+  @keyframes bangIn { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes bangOut { to { transform: scale(.8); opacity: 0; } }
+  @keyframes wiggle { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  @media (prefers-reduced-motion: reduce) { .bang-box, .bang-box .ico, .bang-pop.out .bang-box { animation: none; } }
+  .code-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .code { font-weight: 800; letter-spacing: 1.5px; color: var(--gold); border: 1px dashed var(--gold); border-radius: 6px; padding: 2px 8px; font-size: 14px; }
+  .offer { text-align: center; }
+  .offer .avatar { width: 72px; height: 72px; margin: 0 auto 10px; }
+  .offer .code-row { justify-content: center; margin: 12px 0 4px; }
   .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; }
   .pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 6px currentColor; }
   .st-progress { background: rgba(255,107,107,.15); color: var(--s-progress); }
@@ -92,6 +115,9 @@
   .st-performed { background: rgba(95,214,138,.15); color: var(--s-performed); }
   .tag { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin: 2px 4px 0 0; }
   .meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .effect { white-space: pre-wrap; font-size: 14px; color: var(--text); border-left: 3px solid var(--gold); padding: 2px 0 2px 10px; margin-top: 10px; }
+  .lbl { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .by { font-size: 13px; color: var(--muted); margin: -2px 0 6px; }
   .notes { white-space: pre-wrap; font-size: 14px; background: var(--panel-2); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
   .chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 4px 12px; font-size: 14px; }
@@ -118,9 +144,22 @@
   .bar { height: 10px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
   .bar > div { height: 100%; background: var(--gold); transition: width .3s; }
 
-  .heat { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; grid-auto-columns: 14px; gap: 3px; overflow-x: auto; padding: 4px 0; }
-  .heat i { width: 14px; height: 14px; border-radius: 3px; background: var(--panel-2); display: block; }
-  .heat i.l1 { background: rgba(242,189,77,.35); } .heat i.l2 { background: rgba(242,189,77,.6); } .heat i.l3 { background: var(--gold); }
+  .cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .cal-head h3 { margin: 0; flex: 1; font-size: 18px; }
+  .cal-head .btn { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+  .cal .dow { text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; padding-bottom: 2px; }
+  .cal .day { position: relative; height: clamp(44px, 9vw, 70px); border-radius: 10px; background: var(--panel-2); padding: 6px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; justify-content: space-between; min-height: 42px; }
+  .cal .day.blank { background: none; }
+  .cal .day.future { opacity: .4; }
+  .cal .day.today { outline: 2px solid var(--gold); outline-offset: -2px; color: var(--text); }
+  .cal .day.done { background: rgba(242,189,77,.18); color: var(--text); }
+  .cal .day.goal { background: var(--gold-grad); color: #111; }
+  .cal .tick { align-self: center; width: 22px; height: 22px; }
+  .cal .mins { font-size: 11px; text-align: right; font-weight: 600; }
+  @media (max-width: 520px) { .cal { gap: 4px; } .cal .day { padding: 4px; border-radius: 8px; min-height: 0; } .cal .tick { width: 16px; height: 16px; } .cal .mins { display: none; } }
+  .cal-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .cal-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
 
   .set-item { display: flex; align-items: center; gap: 10px; background: var(--panel-2); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
   .set-item .num { width: 26px; height: 26px; border-radius: 50%; background: var(--gold-grad); color: #111; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
@@ -195,10 +234,10 @@
         <button class="btn" id="timerPause" hidden>Pause</button>
         <button class="btn" id="timerFinish" hidden>Finish &amp; save</button>
         <button class="btn ghost" id="timerReset" hidden>Reset</button>
-        <button class="btn gold" id="alarmStop" hidden>🔕 Stop alarm</button>
+        <button class="btn gold" id="alarmStop" hidden>Stop alarm</button>
       </div>
       <div class="row" style="justify-content:center;margin-top:12px">
-        <button class="btn small" id="pickBtn">🎲 What should I practise?</button>
+        <button class="btn small" id="pickBtn">What should I practise?</button>
       </div>
       <p class="muted small" id="pickResult"></p>
     </div>
@@ -227,14 +266,19 @@
   <!-- PROGRESS -->
   <section id="tab-progress" hidden>
     <div class="grid4">
-      <div class="stat"><b id="stStreak">0</b><span>day streak 🔥</span></div>
+      <div class="stat"><b id="stStreak">0</b><span>day streak</span></div>
       <div class="stat"><b id="stBest">0</b><span>best streak</span></div>
       <div class="stat"><b id="stMins">0</b><span>minutes practised</span></div>
       <div class="stat"><b id="stPerf">0</b><span>performances</span></div>
     </div>
     <div class="card" style="margin-top:12px">
-      <b>Practice calendar</b> <span class="muted small">(last 20 weeks)</span>
-      <div class="heat" id="heat"></div>
+      <div class="cal-head">
+        <button class="btn" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+        <h3 id="calTitle"></h3>
+        <button class="btn" id="calNext" aria-label="Next month">&rsaquo;</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="cal-key"><span><i style="background:rgba(242,189,77,.35)"></i>Practised</span><span><i style="background:var(--gold)"></i>Daily goal hit</span><span id="calSummary"></span></div>
     </div>
     <div class="grid3" id="statusCounts"></div>
     <div class="promoSlot"></div>
@@ -257,8 +301,6 @@
       <h3>Settings</h3>
       <label for="goalInput">Daily practice goal (minutes)</label>
       <input type="number" id="goalInput" min="1" max="600" style="max-width:140px">
-      <label>Starter pack</label>
-      <button class="btn" id="starterBtn">Add Matt's top 3 card tricks</button>
     </div>
     <div class="card">
       <h3>Start over</h3>
@@ -289,8 +331,18 @@
         <select id="fDiff"><option value="0">–</option><option value="1">★ Easy</option><option value="2">★★</option><option value="3">★★★ Medium</option><option value="4">★★★★</option><option value="5">★★★★★ Hard</option></select>
       </div>
     </div>
-    <label for="fSource">Source (a link, or a book and page)</label>
-    <input id="fSource" placeholder="https://youtube.com/…  or  Royal Road to Card Magic, p.42">
+    <div class="grid2">
+      <div>
+        <label for="fSource">Source (a link, or a book and page)</label>
+        <input id="fSource" placeholder="https://youtube.com/…  or  a book, p.42">
+      </div>
+      <div>
+        <label for="fCreator">Creator or channel</label>
+        <input id="fCreator" placeholder="e.g. Matt McGurk">
+      </div>
+    </div>
+    <label for="fEffect">What happens (the effect, as the audience sees it)</label>
+    <textarea id="fEffect" style="min-height:70px" placeholder="A signed card keeps rising to the top of the deck, then ends up in their pocket."></textarea>
     <div class="grid2">
       <div>
         <label for="fTags">Tags (comma separated)</label>
@@ -301,7 +353,7 @@
         <input id="fLength" type="number" min="0" step="0.5" placeholder="3">
       </div>
     </div>
-    <label for="fNotes">Notes: what do you need to work on?</label>
+    <label for="fNotes">Practice notes: what do you need to work on?</label>
     <textarea id="fNotes" placeholder="Smooth out the double lift. Work on the patter for the second phase."></textarea>
     <div class="actions">
       <button type="button" class="btn danger" id="deleteTrickBtn" style="margin-right:auto" hidden>Delete</button>
@@ -321,7 +373,7 @@
     <label for="pWhere">Where / who for</label>
     <input id="pWhere" placeholder="Family dinner, pub, open mic…">
     <label for="pRating">How did it go?</label>
-    <select id="pRating"><option value="3">🔥 Killed it</option><option value="2" selected>🙂 Went well</option><option value="1">😬 Needs work</option></select>
+    <select id="pRating"><option value="3">Killed it</option><option value="2" selected>Went well</option><option value="1">Needs work</option></select>
     <label for="pNotes">Notes</label>
     <textarea id="pNotes" placeholder="What got the biggest reaction? What would you change?"></textarea>
     <div class="actions">
@@ -377,6 +429,19 @@
   </div>
 </div>
 
+<div class="modal-bg" id="offerModal">
+  <div class="modal offer">
+    <div class="avatar" id="offerPhoto"></div>
+    <h2 id="offerTitle"></h2>
+    <p class="muted" id="offerText"></p>
+    <div id="offerCode"></div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn ghost" data-close>Not now</button>
+      <a class="btn gold" id="offerGo" href="#" target="_blank" rel="noopener" style="text-decoration:none" onclick="closeModals()">See it</a>
+    </div>
+  </div>
+</div>
+<div class="bang-pop" id="bangPop" hidden><div class="bang-box"><div class="ico" id="bangIco"></div><div class="big">BANGER!</div><div class="sub">Added to Bangers</div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -396,6 +461,18 @@ const CONFIG = {
   courseUrl: "https://mymagiccourse.store",
   youtubeUrl: "https://www.youtube.com/@MattMcGurk",
   // Subtle "want more?" advert shown in the app. GUESS: wording. Matt to confirm.
+  // App-only discount. Create it in Shopify with "Limit to one use per customer". PLACEHOLDER until Matt confirms.
+  discountCode: "TRACKER15",
+  discountLabel: "15% off",
+  storeUrl: "https://mymagiccourse.store",
+  // Tracking tags added to every store link so Shopify shows traffic and sales from the app
+  utm: { utm_source: "trick-tracker", utm_medium: "app", utm_campaign: "lead-magnet" },
+  // Offers shown at high-motivation moments (each at most once every 14 days, any offer at most once every 3 days)
+  moments: {
+    performed: { title: "They loved it, didn't they?", text: "That feeling is why we do magic. The World's Greatest Self-Working Card Tricks gives you a whole set more that hit just as hard, with no difficult sleights." },
+    empty:     { title: "Need your next trick?", text: "Nothing left in progress. The World's Greatest Self-Working Card Tricks is packed with strong card magic you can learn fast and perform with confidence." },
+    streak:    { title: "7 days in a row. You've built the habit.", text: "Now give it something worth practising. The World's Greatest Self-Working Card Tricks is the perfect next step." }
+  },
   promo: {
     title: "Want more tricks worth practising?",
     text: "The World's Greatest Self-Working Card Tricks: strong card magic with no difficult sleights, perfect to add to your tracker.",
@@ -404,11 +481,11 @@ const CONFIG = {
   },
   // Alternative offer, ready to swap in:
   // promo: { title: "Ready to learn magic properly?", text: "My beginners course takes you step by step from your first trick to performing with confidence.", button: "See the course", url: "https://example.com/beginners-course" },
-  // Starter pack: Matt's top 3 YouTube tutorials
+  // Preloaded on first visit: Matt's top 3 YouTube tutorials
   starterTricks: [
-    { name: "The Ace Trick That Fools You Twice", source: "https://www.youtube.com/watch?v=D_dWTIZKm9o", tags: ["cards", "no setup"], difficulty: 0, length: 0, notes: "Watch the tutorial, then walk through it slowly until you can do it without looking." },
-    { name: "The Card Trick That Hits Hard", source: "https://www.youtube.com/watch?v=DELQBgZ7hTQ", tags: ["cards", "no setup"], difficulty: 0, length: 0, notes: "" },
-    { name: "The Easy Card Trick That Fools Magicians", source: "https://www.youtube.com/watch?v=jjaYUdsX2jg", tags: ["cards", "no setup", "easy"], difficulty: 0, length: 0, notes: "" }
+    { name: "The Ace Trick That Fools You Twice", creator: "Matt McGurk", source: "https://www.youtube.com/watch?v=D_dWTIZKm9o", tags: ["cards", "no setup"], difficulty: 0, length: 0, notes: "Watch the tutorial, then walk through it slowly until you can do it without looking." },
+    { name: "The Card Trick That Hits Hard", creator: "Matt McGurk", source: "https://www.youtube.com/watch?v=DELQBgZ7hTQ", tags: ["cards", "no setup"], difficulty: 0, length: 0, notes: "" },
+    { name: "The Easy Card Trick That Fools Magicians", creator: "Matt McGurk", source: "https://www.youtube.com/watch?v=jjaYUdsX2jg", tags: ["cards", "no setup", "easy"], difficulty: 0, length: 0, notes: "" }
   ]
 };
 
@@ -421,15 +498,16 @@ const KEY = "mmc-trick-tracker-v1";
 
 /* ---------- storage ---------- */
 const blank = () => ({ tricks: [], sessions: [], sets: [], performances: [], settings: { goal: 15 } });
+let firstVisit = false;
 let db = load();
 // Older versions had four statuses: fold them into the traffic lights
 function migrate() { db.tricks.forEach(t => { if (t.status === "practising") t.status = "progress"; if (t.status === "mastered") t.status = "ready"; }); }
 migrate();
 function load() {
-  try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); }
+  try { const raw = localStorage.getItem(KEY); if (!raw) firstVisit = true; return Object.assign(blank(), JSON.parse(raw) || {}); }
   catch (e) { return blank(); }
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -451,11 +529,11 @@ function ytId(src) {
 function sourceHtml(src, compact) {
   if (!src) return "";
   if (/^https?:\/\//i.test(src)) {
-    if (ytId(src)) return `<a class="watch" href="${esc(src)}" target="_blank" rel="noopener">▶ ${compact ? "Watch" : "Watch tutorial"}</a>`;
+    if (ytId(src)) return `<a class="watch" href="${esc(src)}" target="_blank" rel="noopener"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg> ${compact ? "Watch" : "Watch tutorial"}</a>`;
     let host = src; try { host = new URL(src).hostname.replace(/^www\./, ""); } catch (e) {}
-    return `<a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">🔗 ${compact ? "Open" : "Open on " + esc(host)}</a>`;
+    return `<a class="src-link" href="${esc(src)}" target="_blank" rel="noopener">${compact ? "Open" : "Open on " + esc(host)}</a>`;
   }
-  return `<span class="src-book">📖 ${esc(src)}</span>`;
+  return `<span class="src-book">Book: ${esc(src)}</span>`;
 }
 // YouTube thumbnail (shows on the live site; hides itself where images from YouTube are blocked)
 function thumbHtml(src) {
@@ -474,18 +552,54 @@ function applyBrand() {
   $("#brandName").textContent = CONFIG.brandName;
   if (CONFIG.logoUrl) $("#logo").classList.add("has-img");
   if (CONFIG.logoUrl) $("#logo").innerHTML = `<img src="${esc(CONFIG.logoUrl)}" alt="${esc(CONFIG.brandName)} logo">`;
-  $("#footerCourse").href = CONFIG.courseUrl;
+  $("#footerCourse").href = tagged(CONFIG.courseUrl, "footer");
   $("#footerCourse").textContent = CONFIG.brandName;
   $("#footerYT").href = CONFIG.youtubeUrl;
 }
 
+// Add tracking tags to a store link
+function tagged(url, content) {
+  try { const u = new URL(url); Object.entries(CONFIG.utm).forEach(([k, v]) => u.searchParams.set(k, v)); if (content) u.searchParams.set("utm_content", content); return u.toString(); }
+  catch (e) { return url; }
+}
+// Store link that applies the app discount automatically at checkout (Shopify /discount/CODE?redirect=...)
+function offerUrl(url, content) {
+  if (!CONFIG.discountCode) return tagged(url, content);
+  try {
+    const u = new URL(url), d = new URL(`/discount/${encodeURIComponent(CONFIG.discountCode)}`, u.origin);
+    d.searchParams.set("redirect", u.pathname + u.search); return tagged(d.toString(), content);
+  } catch (e) { return tagged(url, content); }
+}
+function codeHtml() {
+  return CONFIG.discountCode ? `<div class="code-row"><span class="code">${esc(CONFIG.discountCode)}</span><span class="small muted">${esc(CONFIG.discountLabel)} for Trick Tracker users, applied automatically</span></div>` : "";
+}
 function promoHtml() {
   const p = CONFIG.promo; if (!p || !p.url) return "";
   return `<div class="promo no-print">
     <div class="avatar">${CONFIG.photoUrl ? `<img src="${esc(CONFIG.photoUrl)}" alt="">` : "photo"}</div>
-    <div class="grow"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>
-    <a class="btn gold" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.button)}</a>
+    <div class="grow"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>${codeHtml()}</div>
+    <a class="btn gold" href="${esc(offerUrl(p.url, "banner"))}" target="_blank" rel="noopener">${CONFIG.discountCode ? "Get " + esc(CONFIG.discountLabel) : esc(p.button)}</a>
   </div>`;
+}
+// Moment offers
+function maybeOffer(kind) {
+  const m = CONFIG.moments && CONFIG.moments[kind]; if (!m || !CONFIG.promo?.url) return;
+  db.offers = db.offers || {}; const now = Date.now(), DAY = 864e5;
+  if (db.offers[kind] && now - db.offers[kind] < 14 * DAY) return;
+  if (db.offers.last && now - db.offers.last < 3 * DAY) return;
+  db.offers[kind] = db.offers.last = now; save();
+  setTimeout(() => {
+    $("#offerTitle").textContent = m.title; $("#offerText").textContent = m.text;
+    $("#offerCode").innerHTML = codeHtml();
+    $("#offerGo").href = offerUrl(CONFIG.promo.url, "moment-" + kind);
+    $("#offerGo").textContent = CONFIG.discountCode ? "Get " + CONFIG.discountLabel : CONFIG.promo.button;
+    $("#offerPhoto").innerHTML = CONFIG.photoUrl ? `<img src="${esc(CONFIG.photoUrl)}" alt="">` : "";
+    openModal("#offerModal");
+  }, 1800);
+}
+function checkMoments(was, now) {
+  if (now === "performed" && was !== "performed") return maybeOffer("performed");
+  if (was === "progress" && now !== "progress" && db.tricks.length && !db.tricks.some(t => t.status === "progress")) maybeOffer("empty");
 }
 
 /* ---------- tabs ---------- */
@@ -505,50 +619,68 @@ function showTab(tab) {
 let filter = "all";
 function renderFilter() {
   const counts = {}; db.tricks.forEach(t => counts[t.status] = (counts[t.status] || 0) + 1);
-  const items = [{ id: "all", label: "All", n: db.tricks.length }, ...STATUSES.map(s => ({ ...s, n: counts[s.id] || 0 }))];
-  $("#statusFilter").innerHTML = items.map(s => `<button class="chip ${filter === s.id ? "active" : ""}" data-f="${s.id}">${s.label} (${s.n})</button>`).join("");
+  const items = [{ id: "all", label: "All", n: db.tricks.length }, { id: "banger", label: "Bangers", n: db.tricks.filter(t => t.banger).length }, ...STATUSES.map(s => ({ ...s, n: counts[s.id] || 0 }))];
+  $("#statusFilter").innerHTML = items.map(s => `<button class="chip ${filter === s.id ? "active" : ""}" data-f="${s.id}">${s.id === "banger" ? SAUSAGE.replace("<svg", '<svg class="sausage"') : ""}${s.label} (${s.n})</button>`).join("");
 }
 $("#statusFilter").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderTricks(); } });
 $("#search").addEventListener("input", renderTricks);
 
+// "Banger" = Matt's favourite/pin. Custom sausage icon (no emoji).
+const SAUSAGE = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23Q11 12 24 9" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M10.5 18.5Q13 12.5 20 10.5" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.6" stroke-linecap="round"/><path d="M6.6 26.6l-1.8 2.2M27.4 8.2l2.4-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function toggleBanger(id) {
+  const t = trickById(id); t.banger = t.banger ? 0 : Date.now(); save(); render();
+  if (t.banger) showBang(); else toast("Removed from Bangers");
+}
+function showBang() {
+  const el = $("#bangPop"); $("#bangIco").innerHTML = SAUSAGE;
+  clearTimeout(showBang._a); clearTimeout(showBang._b);
+  el.classList.remove("out"); el.hidden = false;
+  showBang._a = setTimeout(() => el.classList.add("out"), 1400);
+  showBang._b = setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, 1700);
+}
 function renderTricks() {
   renderFilter();
   const q = $("#search").value.trim().toLowerCase();
   const list = db.tricks
-    .filter(t => filter === "all" || t.status === filter)
-    .filter(t => !q || [t.name, t.notes, t.source, (t.tags || []).join(" ")].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    .filter(t => filter === "all" || (filter === "banger" ? t.banger : t.status === filter))
+    .filter(t => !q || [t.name, t.notes, t.source, t.creator, t.effect, (t.tags || []).join(" ")].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.banger || 0) - (a.banger || 0) || (b.updated || 0) - (a.updated || 0));   // bangers pinned on top, newest banger first
   if (!db.tricks.length) {
-    $("#trickList").innerHTML = `<div class="empty"><p style="font-size:40px;margin:0">🎩</p><p>No tricks yet. Add the first trick you're learning,<br>or grab the starter pack.</p><button class="btn gold" onclick="editTrick()">+ Add your first trick</button> <button class="btn" onclick="addStarter()">Add starter pack</button></div>`;
+    $("#trickList").innerHTML = `<div class="empty"><p>No tricks yet. Add the first trick you're learning.</p><button class="btn gold" onclick="editTrick()">+ Add your first trick</button></div>`;
     return;
   }
   if (!list.length) { $("#trickList").innerHTML = `<div class="empty">No tricks match.</div>`; return; }
   $("#trickList").innerHTML = list.map(t => {
     const mins = minsFor(t.id), perf = perfCount(t.id);
-    return `<div class="card">
+    return `<div class="card ${t.banger ? "is-banger" : ""}">
       <div class="trick-head">
         ${thumbHtml(t.source)}
         <div class="grow">
           <h3>${esc(t.name)}</h3>
+          ${t.creator ? `<div class="by">by ${esc(t.creator)}</div>` : ""}
           <span class="pill st-${t.status}">${statusLabel(t.status)}</span>
           ${t.difficulty ? `<span class="muted small" style="margin-left:6px">${"★".repeat(t.difficulty)}</span>` : ""}
           ${(t.tags || []).map(g => `<span class="tag">${esc(g)}</span>`).join("")}
         </div>
-        <button class="btn small" onclick="editTrick('${t.id}')">Edit</button>
+        <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button class="banger ${t.banger ? "on" : ""}" onclick="toggleBanger('${t.id}')" title="${t.banger ? "Banger! Pinned to the top. Click to unpin" : "Mark as a banger and pin it to the top"}" aria-pressed="${!!t.banger}" aria-label="Banger">${SAUSAGE}</button>
+          <button class="btn small" onclick="editTrick('${t.id}')">Edit</button>
+        </div>
       </div>
       <div class="meta">
-        <span>⏱ ${fmtMins(mins)} practised</span>
-        <span>🎭 Performed ${perf}×</span>
-        ${t.length ? `<span>⌛ ${t.length} min routine</span>` : ""}
+        <span>${fmtMins(mins)} practised</span>
+        <span>Performed ${perf}×</span>
+        ${t.length ? `<span>${t.length} min routine</span>` : ""}
       </div>
       ${t.source ? `<div style="margin-top:10px">${sourceHtml(t.source)}</div>` : ""}
-      ${t.notes ? `<div class="notes">${esc(t.notes)}</div>` : ""}
+      ${t.effect ? `<div class="effect"><span class="lbl">What happens</span>${esc(t.effect)}</div>` : ""}
+      ${t.notes ? `<div class="notes"><span class="lbl">Work on</span>${esc(t.notes)}</div>` : ""}
       <div class="row" style="margin-top:10px">
         <select class="small" style="width:auto" onchange="setStatus('${t.id}', this.value)">
           ${STATUSES.map(s => `<option value="${s.id}" ${s.id === t.status ? "selected" : ""}>${s.label}</option>`).join("")}
         </select>
-        <button class="btn small" onclick="practiseNow('${t.id}')">⏱ Practise</button>
-        <button class="btn small" onclick="logPerf('${t.id}')">🎭 Log performance</button>
+        <button class="btn small" onclick="practiseNow('${t.id}')">Practise</button>
+        <button class="btn small" onclick="logPerf('${t.id}')">Log performance</button>
       </div>
     </div>`;
   }).join("");
@@ -561,7 +693,7 @@ function editTrick(id) {
   const t = id ? trickById(id) : { name: "", status: "progress", difficulty: 0, source: "", tags: [], length: "", notes: "" };
   $("#trickModalTitle").textContent = id ? "Edit trick" : "Add a trick";
   $("#fName").value = t.name; $("#fStatus").value = t.status; $("#fDiff").value = t.difficulty || 0;
-  $("#fSource").value = t.source || ""; $("#fTags").value = (t.tags || []).join(", ");
+  $("#fSource").value = t.source || ""; $("#fCreator").value = t.creator || ""; $("#fEffect").value = t.effect || ""; $("#fTags").value = (t.tags || []).join(", ");
   $("#fLength").value = t.length || ""; $("#fNotes").value = t.notes || "";
   $("#deleteTrickBtn").hidden = !id;
   openModal("#trickModal"); setTimeout(() => $("#fName").focus(), 50);
@@ -571,7 +703,7 @@ $("#trickForm").addEventListener("submit", e => {
   e.preventDefault();
   const data = {
     name: $("#fName").value.trim(), status: $("#fStatus").value, difficulty: +$("#fDiff").value,
-    source: $("#fSource").value.trim(), tags: $("#fTags").value.split(",").map(s => s.trim()).filter(Boolean),
+    source: $("#fSource").value.trim(), creator: $("#fCreator").value.trim(), effect: $("#fEffect").value.trim(), tags: $("#fTags").value.split(",").map(s => s.trim()).filter(Boolean),
     length: parseFloat($("#fLength").value) || 0, notes: $("#fNotes").value.trim(), updated: Date.now()
   };
   if (!data.name) return;
@@ -581,6 +713,7 @@ $("#trickForm").addEventListener("submit", e => {
   save(); closeModals(); render();
   toast(editingId ? "Trick updated" : "Trick added");
   if (data.status === "ready" && prevStatus !== "ready") onMastered();
+  if (prevStatus) checkMoments(prevStatus, data.status);
 });
 $("#deleteTrickBtn").onclick = () => {
   if (!editingId) return;
@@ -598,28 +731,30 @@ function setStatus(id, status) {
   const t = trickById(id); const was = t.status;
   t.status = status; t.updated = Date.now(); save(); render();
   if (status === "ready" && was !== "ready") onMastered();
-  if (status === "performed" && was !== "performed" && !perfCount(id)) logPerf(id);
+  if (status === "performed" && was !== "performed" && !perfCount(id)) logPerf(id, was);
+  else checkMoments(was, status);
 }
 function practiseNow(id) { showTab("practice"); $("#timerTrick").value = id; renderFocus(); }
 
 /* ---------- performances ---------- */
-let perfTrick = null;
-function logPerf(id) {
-  perfTrick = id; $("#perfTrickName").textContent = trickById(id).name;
+let perfTrick = null, perfWas = null;
+function logPerf(id, was) {
+  perfTrick = id; perfWas = was || trickById(id).status; $("#perfTrickName").textContent = trickById(id).name;
   $("#pDate").value = today(); $("#pWhere").value = ""; $("#pNotes").value = ""; $("#pRating").value = "2";
   openModal("#perfModal");
 }
 $("#perfForm").addEventListener("submit", e => {
   e.preventDefault();
   db.performances.push({ id: uid(), trickId: perfTrick, date: $("#pDate").value, where: $("#pWhere").value.trim(), rating: +$("#pRating").value, notes: $("#pNotes").value.trim() });
-  const t = trickById(perfTrick); if (t.status !== "performed") { t.status = "performed"; } t.updated = Date.now();
-  save(); closeModals(); render(); toast("Performance logged 🎭");
+  const t = trickById(perfTrick), was = perfWas || t.status; t.status = "performed"; t.updated = Date.now();
+  save(); closeModals(); render(); toast("Performance logged");
+  if (was !== "performed" || +$("#pRating").value === 3) maybeOffer("performed"); else checkMoments(was, "performed");
 });
 function renderPerfs() {
   const list = [...db.performances].sort((a, b) => b.date.localeCompare(a.date));
-  const face = { 3: "🔥", 2: "🙂", 1: "😬" };
+  const rate = { 3: ["Killed it", "st-performed"], 2: ["Went well", "st-ready"], 1: ["Needs work", "st-progress"] };
   $("#perfList").innerHTML = list.length ? list.map(p => `<div class="card">
-      <div class="row"><b class="grow">${face[p.rating] || ""} ${esc(trickById(p.trickId)?.name || "Deleted trick")}</b><span class="muted small">${esc(p.date)}</span>
+      <div class="row"><b class="grow">${esc(trickById(p.trickId)?.name || "Deleted trick")} ${rate[p.rating] ? `<span class="pill ${rate[p.rating][1]}" style="margin-left:6px">${rate[p.rating][0]}</span>` : ""}</b><span class="muted small">${esc(p.date)}</span>
       ${trickById(p.trickId)?.source ? sourceHtml(trickById(p.trickId).source, true) : ""}
       <button class="btn small ghost" onclick="delPerf('${p.id}')" title="Delete">✕</button></div>
       ${p.where ? `<div class="muted small">${esc(p.where)}</div>` : ""}
@@ -650,11 +785,11 @@ function drawClock() {
   if (timer.ringing) { $("#clock").textContent = "Time's up!"; $("#tbarWrap").hidden = false; $("#tbar").style.width = "100%"; return; }
   $("#clock").textContent = T ? fmtClock(T - el) : fmtClock(el);
   $("#tbarWrap").hidden = !T; if (T) $("#tbar").style.width = Math.min(100, el / T * 100) + "%";
-  document.title = timer.running ? `⏱ ${$("#clock").textContent} · Trick Tracker` : "Trick Tracker · My Magic Course";
+  document.title = timer.running ? `${$("#clock").textContent} · Trick Tracker` : "Trick Tracker · My Magic Course";
 }
 function renderModes() {
   const busy = timer.running || elapsedMs() > 0, cur = target(), custom = !PRESETS.includes(cur);
-  $("#modes").innerHTML = PRESETS.map(m => `<button class="chip ${m === cur ? "active" : ""}" data-m="${m}" ${busy ? "disabled" : ""}>${m ? m + " min" : "⏱ Stopwatch"}</button>`).join("")
+  $("#modes").innerHTML = PRESETS.map(m => `<button class="chip ${m === cur ? "active" : ""}" data-m="${m}" ${busy ? "disabled" : ""}>${m ? m + " min" : "Stopwatch"}</button>`).join("")
     + `<button class="chip ${custom ? "active" : ""}" data-m="custom" ${busy ? "disabled" : ""}>Custom</button>`
     + (custom ? `<input type="number" id="customMins" min="1" max="240" value="${cur}" ${busy ? "disabled" : ""} aria-label="Minutes"> ` : "");
   $("#timerMsg").textContent = timer.ringing ? "" : cur ? `An alarm will sound after ${cur} minutes.` : "Counts up until you press Finish.";
@@ -692,7 +827,7 @@ function stopAlarm() { clearInterval(alarmIv); alarmIv = null; timer.ringing = f
 function timeUp() {
   const mins = target();
   clearInterval(timer.iv); timer = { running: false, startedAt: 0, elapsed: 0, iv: null, ringing: true };
-  $("#clock").textContent = "Time's up!"; $("#tbar").style.width = "100%"; document.title = "⏰ Time's up! · Trick Tracker";
+  $("#clock").textContent = "Time's up!"; $("#tbar").style.width = "100%"; document.title = "Time's up! · Trick Tracker";
   $(".timer").classList.add("done");
   chime(); let n = 0; alarmIv = setInterval(() => { chime(); if (++n >= 9) stopAlarm(); }, 1500);   // rings ~15s unless stopped
   try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
@@ -719,7 +854,8 @@ function addSession(trickId, date, minutes, note) {
   if (t) t.updated = Date.now();
   save(); render();
   const goal = db.settings.goal;
-  if (date === today() && before < goal && todayMins() >= goal) toast("Daily goal smashed! 🎉"); else toast(`Saved ${fmtMins(minutes)} of practice`);
+  if (date === today() && before < goal && todayMins() >= goal) toast("Daily goal smashed!"); else toast(`Saved ${fmtMins(minutes)} of practice`);
+  if (streaks().cur >= 7) maybeOffer("streak");
 }
 window.addEventListener("beforeunload", e => { if (timer.running) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -737,8 +873,9 @@ $("#pickBtn").onclick = () => {
 
 function renderFocus() {
   const t = trickById($("#timerTrick").value);
-  $("#focusBox").innerHTML = t && (t.source || t.notes) ? `<div class="focus">
+  $("#focusBox").innerHTML = t && (t.source || t.notes || t.effect) ? `<div class="focus">
       <div class="row"><b class="grow">${esc(t.name)}</b>${sourceHtml(t.source)}</div>
+      ${t.effect ? `<div class="notes muted small">What happens: ${esc(t.effect)}</div>` : ""}
       ${t.notes ? `<div class="notes muted small">Focus: ${esc(t.notes)}</div>` : ""}
     </div>` : "";
 }
@@ -792,7 +929,7 @@ function renderSets() {
       </div>
       <div class="row no-print" style="margin-top:8px">
         <button class="btn small" onclick="editSet('${s.id}')">Edit</button>
-        <button class="btn small" onclick="printSet('${s.id}')">🖨 Print</button>
+        <button class="btn small" onclick="printSet('${s.id}')">Print</button>
         <button class="btn small danger" onclick="deleteSet('${s.id}')">Delete</button>
       </div>
     </div>`;
@@ -861,27 +998,42 @@ function streaks() {
   });
   return { cur, best };
 }
+// Month calendar: tick on every practice day, full gold when the daily goal was hit
+let calMonth = new Date(); calMonth.setDate(1);
+const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderCalendar() {
+  const per = {}; db.sessions.forEach(s => per[s.date] = (per[s.date] || 0) + s.minutes);
+  const y = calMonth.getFullYear(), mo = calMonth.getMonth(), g = db.settings.goal, tk = today();
+  $("#calTitle").textContent = calMonth.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const lead = (new Date(y, mo, 1).getDay() + 6) % 7;  // weeks start on Monday
+  const days = new Date(y, mo + 1, 0).getDate();
+  let html = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => `<div class="dow">${d}</div>`).join("");
+  html += '<div class="day blank"></div>'.repeat(lead);
+  let practised = 0, mins = 0;
+  for (let d = 1; d <= days; d++) {
+    const k = dayKey(new Date(y, mo, d)), m = per[k] || 0;
+    if (m) { practised++; mins += m; }
+    const cls = ["day", k === tk ? "today" : "", k > tk ? "future" : "", m ? (m >= g ? "goal" : "done") : ""].join(" ");
+    html += `<div class="${cls}" title="${k}${m ? ": " + Math.round(m) + " min" : ""}"><span>${d}</span>${m ? TICK + `<span class="mins">${fmtMins(m)}</span>` : ""}</div>`;
+  }
+  $("#cal").innerHTML = html;
+  $("#calSummary").textContent = `${practised} day${practised === 1 ? "" : "s"} practised this month, ${fmtMins(mins)} in total`;
+  const now = new Date(); $("#calNext").disabled = y > now.getFullYear() || (y === now.getFullYear() && mo >= now.getMonth());
+}
+$("#calPrev").onclick = () => { calMonth.setMonth(calMonth.getMonth() - 1); renderCalendar(); };
+$("#calNext").onclick = () => { calMonth.setMonth(calMonth.getMonth() + 1); renderCalendar(); };
 function renderProgress() {
   const { cur, best } = streaks();
   $("#stStreak").textContent = cur; $("#stBest").textContent = best;
   $("#stMins").textContent = Math.round(db.sessions.reduce((a, s) => a + s.minutes, 0));
   $("#stPerf").textContent = db.performances.length;
-  // heatmap
-  const per = {}; db.sessions.forEach(s => per[s.date] = (per[s.date] || 0) + s.minutes);
-  const start = new Date(); start.setDate(start.getDate() - (19 * 7) - start.getDay());
-  let cells = ""; const end = today();
-  for (let d = new Date(start); dayKey(d) <= end; d.setDate(d.getDate() + 1)) {
-    const k = dayKey(d), m = per[k] || 0, g = db.settings.goal;
-    const l = m === 0 ? "" : m < g / 2 ? "l1" : m < g ? "l2" : "l3";
-    cells += `<i class="${l}" title="${k}: ${Math.round(m)} min"></i>`;
-  }
-  $("#heat").innerHTML = cells;
+  renderCalendar();
   const counts = {}; db.tricks.forEach(t => counts[t.status] = (counts[t.status] || 0) + 1);
   $("#statusCounts").innerHTML = STATUSES.map(s => `<div class="stat" style="margin-top:12px"><b class="" style="color:var(--s-${s.id})">${counts[s.id] || 0}</b><span>${s.label}</span></div>`).join("");
   renderPerfs();
 }
 
-function onMastered() { toast("Ready to perform! 🎩"); }
+function onMastered() { toast("Ready to perform!"); }
 
 /* ---------- backup ---------- */
 $("#exportBtn").onclick = () => {
@@ -906,13 +1058,11 @@ $("#importFile").addEventListener("change", async e => {
   e.target.value = "";
 });
 $("#goalInput").addEventListener("change", e => { db.settings.goal = Math.max(1, +e.target.value || 15); save(); render(); });
-function addStarter() {
-  const have = new Set(db.tricks.map(t => t.name));
-  let n = 0;
-  CONFIG.starterTricks.forEach(s => { if (!have.has(s.name)) { db.tricks.push({ id: uid(), status: "progress", created: Date.now(), updated: Date.now(), ...s }); n++; } });
-  save(); render(); toast(n ? `Added ${n} starter tricks` : "Starter pack already added");
+// First visit: preload Matt's 3 tricks so the app opens ready to use
+function seedStarter() {
+  CONFIG.starterTricks.forEach((s, i) => db.tricks.push({ id: uid(), status: "progress", created: Date.now(), updated: Date.now() - i, ...s }));
+  save();
 }
-$("#starterBtn").onclick = addStarter;
 $("#wipeBtn").onclick = () => {
   ask("Delete ALL your tricks, sessions and sets? This can't be undone, so download a backup first if unsure.", () => {
     db = blank(); save(); render(); toast("All data deleted");
@@ -928,7 +1078,7 @@ function render() {
   if (currentTab === "sets") renderSets();
   if (currentTab === "progress") renderProgress();
 }
-applyBrand(); render();
+applyBrand(); if (firstVisit) seedStarter(); render();
 </script>
 </body>
 </html>
