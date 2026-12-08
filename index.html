@@ -196,12 +196,16 @@
 <meta name="apple-mobile-web-app-title" content="Trick Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-  #installBtn { margin-left:auto; font-size:13px; padding:8px 12px; white-space:nowrap; }
+  #helpBtn { margin-left:auto; font-size:13px; padding:8px 12px; white-space:nowrap; }
+  #installBtn { margin-left:8px; font-size:13px; padding:8px 12px; white-space:nowrap; }
   #installBtn[hidden] { display:none; }
   @media (max-width: 520px) {
     header.top { flex-wrap: wrap; }
     #installBtn { order: 3; width: 100%; margin-left: 0; padding: 10px 12px; font-size: 14px; }
   }
+  .modal.video { max-width: 760px; padding: 16px; }
+  .video-frame { position:relative; width:100%; padding-top:56.25%; border-radius:8px; overflow:hidden; background:#000; margin-top:10px; }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .install-steps { text-align:left; margin:12px 0 4px; padding-left:20px; line-height:1.6; }
   .install-steps li { margin-bottom:6px; }
   .share-ico { display:inline-block; vertical-align:-3px; width:16px; height:18px; }
@@ -215,6 +219,7 @@
       <h1>Trick Tracker</h1>
       <p>by <span id="brandName">My Magic Course</span></p>
     </div>
+    <button type="button" class="btn" id="helpBtn" aria-label="How to use Trick Tracker">How to use</button>
     <button type="button" class="btn gold" id="installBtn" hidden>Add to home screen</button>
   </header>
 
@@ -487,6 +492,13 @@
     </div>
   </div>
 </div>
+<div class="modal-bg" id="helpModal">
+  <div class="modal video">
+    <h2>How to use Trick Tracker</h2>
+    <div class="video-frame"><iframe id="helpVideo" title="How to use Trick Tracker" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="actions"><button type="button" class="btn" data-close>Close</button></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -587,7 +599,9 @@ function thumbHtml(src) {
 }
 function ask(msg, fn) { $("#confirmText").textContent = msg; $("#confirmOk").onclick = () => { closeModals(); fn(); }; openModal("#confirmModal"); }
 function openModal(id) { $(id).classList.add("open"); }
-function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open")); }
+function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open")); const v = $("#helpVideo"); if (v) v.removeAttribute("src"); }
+const HELP_VIDEO = "https://player.vimeo.com/video/1253652781?autoplay=1&title=0&byline=0&portrait=0&dnt=1";
+$("#helpBtn").addEventListener("click", () => { $("#helpVideo").src = HELP_VIDEO; openModal("#helpModal"); });
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeModals));
 document.querySelectorAll(".modal-bg").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModals(); });
